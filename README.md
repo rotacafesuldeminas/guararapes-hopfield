@@ -2,6 +2,14 @@
 
 Jogo de ritmo e reflexo sobre uma **rede de Hopfield**: a tropa é a rede, cada soldado é um neurônio e as formações de batalha são as memórias guardadas. Material anonimizado para revisão por pares.
 
+## Jogar online
+
+Versão jogável: https://guararapes-hopfield.onrender.com/
+
+**Aviso (plano gratuito do Render):** o serviço é hospedado no plano gratuito, que **suspende o servidor após cerca de 15 minutos sem acesso**. O primeiro acesso depois de uma pausa pode levar **cerca de 50 segundos a 1 minuto** para abrir (a página fica carregando ou mostra uma tela de espera do Render). Depois que abre, o jogo roda normalmente no navegador e não depende mais do servidor para jogar. Se demorar, basta aguardar e, se for preciso, atualizar a página.
+
+*Online version: https://guararapes-hopfield.onrender.com/. It runs on a free hosting plan that suspends the server after about 15 minutes of inactivity, so the first visit after a pause can take about a minute to load; please wait and, if needed, reload the page. Once loaded, the game runs entirely in the browser.*
+
 ## Como rodar
 
 É JavaScript puro, sem bibliotecas e sem etapa de build. Como o código usa ES modules, o navegador não abre o jogo por duplo clique (`file://`). É preciso servir a pasta:
