@@ -1,0 +1,39 @@
+# Rascunho da seção 1 (em inglês): introdução
+
+Cada número e cada citação vêm das seções 2 a 9 ou de `referencias.md`; nada é novo aqui. Marcas: `[DECIDIR]` = depende do autor.
+
+---
+
+## 1. Introduction
+
+Neural networks are taught as equations, and a Hopfield network is a good example of why that is hard: the Hebb rule, the energy function, the attractors, the false memories and the storage limit are all properties of one small dynamical system, yet they are usually met as separate formulas. Games are a natural vehicle for making such a system tangible. Games that teach neural networks exist, but the ones we found illustrate a network rather than use it as the rule: players act as the nodes of a feed-forward classifier [e.g., Lee and Ali, 2021], play the nodes in classroom activities [Yue et al., 2022] or handle a physical "mechanical" network [Schaffland et al., 2024]. The network is a topic of the game, not its rule. At the other end, the few games that put a network *inside* the gameplay treat it as a technical component; the Hopfield network has been used in this way in a simple shooting game, to recall stored image patterns from the player's actions and to give a character a recognition function, with no teaching aim and no analysis of the network's capacity or false memories [Miyake, 2024, 2025].
+
+This article explores a third option: a game in which the network is the rule. *Guararapes · Hopfield* is a short rhythm-and-reflex game, set in the first Battle of Guararapes (Pernambuco, 1648), in which the player commands a troop of 100 soldiers on a 10×10 grid, and the troop *is* a Hopfield network. Each soldier is a neuron. The battle formations are the stored memories. The player's orders push the network toward a formation, enemy hits are noise, and the troop repairs itself by the network's own dynamics. If the network falls into a false memory, or its memories are erased by accumulated wear, the troop breaks and the match is lost. Concepts from a course on artificial neural networks (Hebbian learning, energy, attractors, spurious states, capacity) thus become mechanics that the player sees and suffers.
+
+A second network gives the game an adaptive opponent. The enemy commander is an LVQ network that chooses the type of each incoming threat from the current situation and learns from the player's mistakes during the match. Most work on dynamic difficulty adjustment adapts *how hard* a game is, by scaling speed, quantity or opponent skill [Souza et al., 2025a; Jonemaro et al., 2026]. Our commander adapts *what it does*: it learns which kind of threat the player handles badly. A systematic review of 65 studies of adaptive game AI found that 55.4% evaluated the adaptation only with simulated players, and that, of 17 studies comparing player experience with a comparator, 13 favored the adaptive agent but only three of those reported a significant difference [Jonemaro et al., 2026]; we evaluate with simulated players too, and say so.
+
+We ask two questions. **(Q1)** Can the properties of a Hopfield network be measured and then read back as the behavior of the game, so that the mapping from concept to mechanic is more than a metaphor? **(Q2)** Does an adaptive LVQ commander make the game harder in a way that a simpler rule, a table of error rates per threat type, does not?
+
+The answers are mixed, and we report them as they came out. For Q1, the implementation reproduces the classical Hebbian capacity (α ≈ 0.14), and the game's wear limit lies at the knee of the measured forgetting curve. The game's parameters were fixed before this analysis, so the analysis explains them afterwards and does not derive them. For Q2, the LVQ commander lowers the win rate of simulated players with a habit tied to the threat type by 17 to 22 points, and the effect replicates with new random seeds, **but a lookup table does at least as well, and significantly better on the simplest habit**. On a habit that depends on context the LVQ gained 2.7 to 5.4 points over the table, but part of that habit is visible to the table; on a habit built and calibrated so that the table cannot see it, the LVQ had no effect. A post hoc sweep of the learning rate did not change this picture.
+
+The contributions are:
+
+1. **A design.** A mapping from Hopfield concepts to game mechanics (soldier = neuron, formation = memory, hit = noise, defeat = false or erased memory), implemented as a playable game that runs in a web browser with no installation or administrator rights (Sections 3 and 4).
+2. **A measured network.** An analysis of the game's network (capacity, attractors, basin of attraction, forgetting, effect of the order) that locates the game's parameters on the network's measured curves (Sections 5 and 7.1).
+3. **A negative result on the adversary.** A pre-registered evaluation, with a replication on new seeds, of an LVQ commander against a table of error rates per threat type, including a habit built so that the table cannot see it (Sections 6 and 7.2).
+4. **Design lessons and a reporting practice.** What the experiments teach about designing adaptive adversaries and games around neural networks, and how we report them: simulated players, fixed seeds, pre-registered hypotheses, corrections for multiple tests and the results that did not hold (Sections 2.5 and 7.3).
+
+We make no claim about player experience, enjoyment or learning: there are no human players in this study, and we do not know whether people learn about neural networks by playing (Section 8). We also searched for a game in which the troop is a Hopfield network, its memories, energy and spurious states are the rules, and a second network adapts the opponent, and did not find one; this is a statement about our non-systematic search (Section 2.4), not about the literature.
+
+The rest of the article is organized as follows. Section 2 reviews the Hopfield network, LVQ, dynamic difficulty adjustment and games that teach neural networks. Section 3 describes the game and Section 4 the adversary. Section 5 analyzes the network, and Section 6 evaluates the adversary. Section 7 discusses the results, Section 8 lists the limitations, and Section 9 concludes.
+
+---
+
+## Pontos a decidir ou conferir
+- **Suavizado em 9–10/12/2026 (a pedido do autor: terminar só com os resumos):** a frase agora diz "the ones we found", usa "e.g." e declara que Yue e Schaffland foram lidos só pelo resumo. Antes: **Confirmar** que o parágrafo 1 não exagera: "mostly illustrate" apoia-se em Lee e Ali 2021, Yue et al. 2022 e Schaffland et al. 2024, todos lidos só em resumo (ver `referencias.md`); e a descrição de Yue et al. e Schaffland et al. ("sit in rows", "mechanical network") vem da seção 2.4, também de resumo. Abrir antes de manter, ou trocar por "e.g.".
+- A frase sobre Miyake usa os textos completos (lidos em 10/12/2026): reconhecimento de padrão e evocação, sem fim didático e sem análise de capacidade ou falsas memórias. Está sustentada.
+- Números das "respostas mistas" repetem as seções 5, 6 e 9 (17 a 22 p.p.; 2,7 a 5,4; α ≈ 0,14; 55,4% e 13/3 de 17 vêm de Jonemaro 2026, resumo). Conferir contra o rastreio no fim das seções 5 e 6 antes de submeter.
+- Q1/Q2 e as quatro contribuições substituem C1 a C5 do `esqueleto.md` (o esqueleto está defasado: C4 e C5 ignoram os experimentos 3 a 5). A conclusão (seção 9) não lista contribuições; confere com os itens 1 a 3 de "What the evidence supports". Se o autor quiser, a conclusão pode retomar Q1 e Q2 explicitamente.
+- "runs in a web browser with no installation or administrator rights" vem da seção 3.1 (JavaScript puro, sem build). O repositório aberto fica [DECIDIR] (seção 9, item 4) e não é afirmado aqui.
+- Seções 7.2 e 8 foram atualizadas com o exp. 5 (commit seguinte ao c43fa38).
+- A introdução cita a Batalha de Guararapes só como cenário (1648, abril). Fato histórico detalhado fica na seção 3.1 com `[HIST]`.

@@ -1,0 +1,181 @@
+{
+ "WEAR": {
+  "erro": 0.028,
+  "bom": 0.006,
+  "heal": 0.76,
+  "zero": 0.062
+ },
+ "REP": 200,
+ "out": {
+  "só erros": {
+   "erros": {
+    "nunca": 0,
+    "media": 5.195,
+    "min": 5,
+    "p5": 5,
+    "mediana": 5,
+    "p95": 6,
+    "max": 6
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 5.195,
+    "min": 5,
+    "p5": 5,
+    "mediana": 5,
+    "p95": 6,
+    "max": 6
+   }
+  },
+  "E, E, ..., depois P a cada 2 (E P)": {
+   "erros": {
+    "nunca": 200,
+    "media": 0
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 120,
+    "min": 120,
+    "p5": 120,
+    "mediana": 120,
+    "p95": 120,
+    "max": 120
+   }
+  },
+  "EE P (2 erros, 1 Perfeito)": {
+   "erros": {
+    "nunca": 80,
+    "media": 45.15,
+    "min": 16,
+    "p5": 20,
+    "mediana": 44,
+    "p95": 78,
+    "max": 80
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 88.035,
+    "min": 23,
+    "p5": 32,
+    "mediana": 95,
+    "p95": 120,
+    "max": 120
+   }
+  },
+  "EEE P": {
+   "erros": {
+    "nunca": 0,
+    "media": 8.875,
+    "min": 6,
+    "p5": 8,
+    "mediana": 9,
+    "p95": 9,
+    "max": 9
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 10.845,
+    "min": 7,
+    "p5": 10,
+    "mediana": 11,
+    "p95": 11,
+    "max": 11
+   }
+  },
+  "EEEE P": {
+   "erros": {
+    "nunca": 0,
+    "media": 7,
+    "min": 7,
+    "p5": 7,
+    "mediana": 7,
+    "p95": 7,
+    "max": 7
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 8,
+    "min": 8,
+    "p5": 8,
+    "mediana": 8,
+    "p95": 8,
+    "max": 8
+   }
+  },
+  "EEEEE P": {
+   "erros": {
+    "nunca": 0,
+    "media": 5.555,
+    "min": 5,
+    "p5": 5,
+    "mediana": 5,
+    "p95": 8,
+    "max": 8
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 5.75,
+    "min": 5,
+    "p5": 5,
+    "mediana": 5,
+    "p95": 9,
+    "max": 9
+   }
+  },
+  "E com B (EB)": {
+   "erros": {
+    "nunca": 0,
+    "media": 5,
+    "min": 5,
+    "p5": 5,
+    "mediana": 5,
+    "p95": 5,
+    "max": 5
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 9,
+    "min": 9,
+    "p5": 9,
+    "mediana": 9,
+    "p95": 9,
+    "max": 9
+   }
+  },
+  "Bons seguidos (sem erro)": {
+   "erros": {
+    "nunca": 0,
+    "media": 0,
+    "min": 0,
+    "p5": 0,
+    "mediana": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 107.435,
+    "min": 102,
+    "p5": 104,
+    "mediana": 107,
+    "p95": 111,
+    "max": 114
+   }
+  },
+  "EBBBB P (1 erro, 4 bons, 1 perfeito)": {
+   "erros": {
+    "nunca": 200,
+    "media": 0
+   },
+   "impactos": {
+    "nunca": 0,
+    "media": 120,
+    "min": 120,
+    "p5": 120,
+    "mediana": 120,
+    "p95": 120,
+    "max": 120
+   }
+  }
+ }
+}
