@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Jogo de ritmo sobre uma rede de Hopfield (IA).",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test",
     "bots": "node tools/bots.js"
   }
 }

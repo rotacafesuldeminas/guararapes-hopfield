@@ -97,6 +97,17 @@ const legendRow = (x, y, items) => items.map(([label, c, shape, dash], i) => {
 
 const figs = {};
 
+
+// IC 95% da capacidade (bootstrap sobre redes) a partir da tabela A de hopfield/resumo.md; col = índice da coluna "ponto fixo"
+function icCapacidade(col) {
+  const t = fs.readFileSync(path.join(E, 'hopfield/resumo.md'), 'utf8').split('## B.')[0].split('\n').filter(l => /^\| \d+ \|/.test(l));
+  const out = [];
+  for (const l of t) {
+    const c = l.split('|').map(x => x.trim()).filter(Boolean), m = /(\d+(?:,\d+)?)% \[(\d+(?:,\d+)?)%; (\d+(?:,\d+)?)%\]/.exec(c[col] || '');
+    if (m) out.push({ P: +c[0], lo: +m[2].replace(',', '.') / 100, hi: +m[3].replace(',', '.') / 100 });
+  }
+  return out;
+}
 // ---------- Figura 1: capacidade ----------
 {
   const rows = read('hopfield/capacidade.csv'), w = 640, h = 380, m = { l: 64, r: 24, t: 24, b: 58 };
@@ -105,6 +116,12 @@ const figs = {};
   s += `<line x1="${f.sx(0.138)}" x2="${f.sx(0.138)}" y1="${m.t}" y2="${h - m.b}" stroke="${AXIS}" stroke-dasharray="4 4"/>` + txt(f.sx(0.138) + 6, m.t + 12, T.fig1c, { size: 11 });
   for (const [tipo, c, shape, dash] of [['aleatórios', BLUE, 'circle', '1 0'], ['formações+aleatórios', ORANGE, 'square', '6 3']]) {
     const pts = rows.filter(r => r.tipo === tipo).map(r => [f.sx(r.P / 100), f.sy(r.pontos_fixos / r.testados)]);
+    // faixa do IC 95% (bootstrap sobre as 500 redes), lida da tabela de hopfield/resumo.md
+    const ic = icCapacidade(tipo === 'aleatórios' ? 2 : 4);
+    if (ic.length) {
+      const up = ic.map(r => [f.sx(r.P / 100), f.sy(r.hi)]), lo = ic.map(r => [f.sx(r.P / 100), f.sy(r.lo)]).reverse();
+      s += `<polygon points="${[...up, ...lo].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="${c}" fill-opacity="0.15" stroke="none"/>`;
+    }
     s += poly(pts, c, { dash }) + pts.map(p => marker(shape, p[0], p[1], c, 3.5)).join('');
   }
   s += legendRow(m.l + 24, h - m.b - 70, [[T.fig1a, BLUE, 'circle', '1 0'], [T.fig1b, ORANGE, 'square', '6 3']]);

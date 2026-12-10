@@ -65,7 +65,7 @@ O jogo ocupa a janela inteira e se ajusta ao tamanho dela (testado em 1366×768,
 Precisa só do Node (18+; sem `npm install`, sem dependências):
 
 ```
-npm test            # suíte completa (node --test tests/)
+npm test            # suíte completa (node --test)
 npm run bots        # tabela de balanceamento com jogadores automáticos (50 partidas por bot)
 ```
 
