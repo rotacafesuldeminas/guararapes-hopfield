@@ -1,7 +1,5 @@
 # Guararapes · Hopfield
 
-Jogo de ritmo e reflexo sobre uma **rede de Hopfield**: a tropa é a rede, cada soldado é um neurônio e as formações de batalha são as memórias guardadas. Material anonimizado para revisão por pares.
-
 ## Jogar online
 
 Versão jogável: https://guararapes-hopfield.onrender.com/
@@ -9,6 +7,8 @@ Versão jogável: https://guararapes-hopfield.onrender.com/
 **Aviso (plano gratuito do Render):** o serviço é hospedado no plano gratuito, que **suspende o servidor após cerca de 15 minutos sem acesso**. O primeiro acesso depois de uma pausa pode levar **cerca de 50 segundos a 1 minuto** para abrir (a página fica carregando ou mostra uma tela de espera do Render). Depois que abre, o jogo roda normalmente no navegador e não depende mais do servidor para jogar. Se demorar, basta aguardar e, se for preciso, atualizar a página.
 
 *Online version: https://guararapes-hopfield.onrender.com/. It runs on a free hosting plan that suspends the server after about 15 minutes of inactivity, so the first visit after a pause can take about a minute to load; please wait and, if needed, reload the page. Once loaded, the game runs entirely in the browser.*
+
+Jogo de ritmo e reflexo sobre uma **rede de Hopfield**: a tropa é a rede, cada soldado é um neurônio e as formações de batalha são as memórias guardadas. Acompanha um artigo científico sobre o jogo (material anonimizado para revisão por pares).
 
 ## Como rodar
 
@@ -30,7 +30,7 @@ Depois é só abrir <http://localhost:8080> no navegador. O `serve.py` é um `ht
 Escolha com `↑ ↓` (ou `W S`) e confirme com `Enter`. `Espaço` começa a batalha e joga de novo. Também dá para clicar.
 
 **Música de fundo:**
-- O arquivo fica à parte, em `assets/audio/a-briga-do-cachorro-com-a-onca.mp3`, e **não vai para o Git** (`.gitignore`). Ele é usado só na apresentação da disciplina.
+- O arquivo fica à parte, em `assets/audio/a-briga-do-cachorro-com-a-onca.mp3`, e **não vai para o Git** (`.gitignore`). Ele não é distribuído com o repositório.
 - **Sem o arquivo**, o jogo roda normalmente, em silêncio, sem erro no console.
 - **Quando toca:**
   - começa do início na largada "EMBOSCADA!", nunca no menu;
