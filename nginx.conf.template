@@ -1,0 +1,8 @@
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+    index index.html;
+    # módulos JS sempre atuais (mesmo cuidado do serve.py)
+    add_header Cache-Control "no-cache";
+    location / { try_files $uri $uri/ =404; }
+}
